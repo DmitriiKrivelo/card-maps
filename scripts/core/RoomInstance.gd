@@ -1,9 +1,6 @@
 extends Node2D
 class_name RoomInstance
 
-## Размер одной комнаты в пикселях (квадрат).
-const SIZE: int = 512
-
 ## Данные карты, из которой создана эта комната.
 var card_data: RoomCardData
 
@@ -17,19 +14,17 @@ var is_cleared: bool = false
 var _room_visual: Node2D
 
 
-## Инициализация. Вызывается MapManager-ом сразу после создания ноды.
-## card должен быть валидным (room_scene != null) — проверка лежит на MapManager.
+## Инициализация. Вызывается MapManager-ом.
 func setup(card: RoomCardData, grid_pos: Vector2i) -> void:
 	card_data = card
 	grid_position = grid_pos
 	name = "Room_%d_%d" % [grid_pos.x, grid_pos.y]
-	position = Vector2(grid_pos) * SIZE
+	position = Vector2(grid_pos) * MapManager.ROOM_SIZE
 	_room_visual = card.room_scene.instantiate()
 	add_child(_room_visual)
 
 
-## Помечает комнату как зачищенную и эмитит сигнал.
-## Защищено от повторного вызова.
+## Помечает комнату зачищенной и эмитит сигнал. Защищено от повторного вызова.
 func mark_cleared() -> void:
 	if is_cleared:
 		return
@@ -37,12 +32,9 @@ func mark_cleared() -> void:
 	EventBus.room_cleared.emit(self)
 
 
-## Мировая позиция левого верхнего угла комнаты.
 func get_world_position() -> Vector2:
 	return global_position
 
 
-## Мировая позиция центра комнаты. Пригодится для камеры, спавна игрока.
 func get_world_center() -> Vector2:
-	return global_position + Vector2(SIZE, SIZE) * 0.5
-	
+	return global_position + MapManager.ROOM_SIZE * 0.5

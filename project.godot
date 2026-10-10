@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 EventBus="*uid://c6o7f7xd6lqcr"
+MapManager="*uid://b65wyfuadkgu4"
 
 [display]
 
