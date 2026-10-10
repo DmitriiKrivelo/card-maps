@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cft3by3ye71w4"]
+
+[node name="TestRoom" type="Node2D" unique_id=547475094]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=331579513]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+
+[node name="Label" type="Label" parent="." unique_id=768574651]
+offset_left = 400.0
+offset_top = 250.0
+offset_right = 560.0
+offset_bottom = 290.0
+theme_override_font_sizes/font_size = 32
+text = "Room"

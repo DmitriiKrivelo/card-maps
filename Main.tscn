@@ -1,3 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b08833bhm3iq0"]
 
-[node name="root" type="Node2D" unique_id=681407089]
+[ext_resource type="Script" uid="uid://dwfsbx25k2ac3" path="res://main.gd" id="1_glv2v"]
+[ext_resource type="Resource" uid="uid://ccrttlosnxwl5" path="res://scripts/data/cards/starting_room.tres" id="2_uu6xs"]
+
+[node name="Main" type="Node2D" unique_id=545919116]
+script = ExtResource("1_glv2v")
+starting_card = ExtResource("2_uu6xs")
+
+[node name="Map" type="Node2D" parent="." unique_id=1959326873]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=451776312]
