@@ -14,6 +14,10 @@ config/name="CardMaps"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+EventBus="*uid://c6o7f7xd6lqcr"
+
 [display]
 
 window/stretch/mode="canvas_items"
