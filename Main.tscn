@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwfsbx25k2ac3" path="res://main.gd" id="1_glv2v"]
 [ext_resource type="Resource" uid="uid://ccrttlosnxwl5" path="res://scripts/data/cards/starting_room.tres" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://dhvssjnp1ilqo" path="res://scenes/actors/Player.tscn" id="3_r0du0"]
 
 [node name="Main" type="Node2D" unique_id=545919116]
 script = ExtResource("1_glv2v")
@@ -9,4 +10,7 @@ starting_card = ExtResource("2_uu6xs")
 
 [node name="Map" type="Node2D" parent="." unique_id=1959326873]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=451776312]
+[node name="Player" parent="." unique_id=948422792 instance=ExtResource("3_r0du0")]
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=451776312]
+position_smoothing_enabled = true
