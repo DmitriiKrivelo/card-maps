@@ -2,11 +2,18 @@
 
 [ext_resource type="Script" uid="uid://dwfsbx25k2ac3" path="res://main.gd" id="1_glv2v"]
 [ext_resource type="Resource" uid="uid://ccrttlosnxwl5" path="res://scripts/data/cards/starting_room.tres" id="2_uu6xs"]
+[ext_resource type="Resource" uid="uid://kw4tl461q38f" path="res://scripts/data/cards/test_all.tres" id="3_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://dhvssjnp1ilqo" path="res://scenes/actors/Player.tscn" id="3_r0du0"]
+[ext_resource type="Resource" uid="uid://bmdhgsgj8mixt" path="res://scripts/data/cards/test_n_s.tres" id="4_lgr22"]
+[ext_resource type="Resource" uid="uid://b4av1i0vremj5" path="res://scripts/data/cards/test_e_w.tres" id="5_trn2v"]
+[ext_resource type="Script" uid="uid://d2qd3lu25h8p7" path="res://scripts/ui/hand_ui.gd" id="7_lgr22"]
 
 [node name="Main" type="Node2D" unique_id=545919116]
 script = ExtResource("1_glv2v")
 starting_card = ExtResource("2_uu6xs")
+card_all = ExtResource("3_3dxm6")
+card_ns = ExtResource("4_lgr22")
+card_ew = ExtResource("5_trn2v")
 
 [node name="Map" type="Node2D" parent="." unique_id=1959326873]
 
@@ -14,3 +21,22 @@ starting_card = ExtResource("2_uu6xs")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=451776312]
 position_smoothing_enabled = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=98728638]
+
+[node name="HandContainer" type="HBoxContainer" parent="HUD" unique_id=1676575215]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -220.0
+offset_right = 0.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+alignment = 1
+script = ExtResource("7_lgr22")
