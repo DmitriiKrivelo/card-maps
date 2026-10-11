@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoomCardData" format=3 uid="uid://kw4tl461q38f"]
+
+[ext_resource type="PackedScene" uid="uid://b7t13rymlimoj" path="res://scenes/rooms/TestRoom2.tscn" id="1_6xt6d"]
+[ext_resource type="Script" uid="uid://b3e35iihwjx2m" path="res://scripts/data/RoomCardData.gd" id="1_i8sts"]
+
+[resource]
+script = ExtResource("1_i8sts")
+id = "test_all"
+display_name = "ALL"
+room_scene = ExtResource("1_6xt6d")
+doors = 15
+biome = "test"
+metadata/_custom_type_script = "uid://b3e35iihwjx2m"
