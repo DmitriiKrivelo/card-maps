@@ -32,6 +32,7 @@ func _ready() -> void:
 	for i in 3:
 		pool.append(card_ew)
 	DeckManager.start_run(pool)
+	_spawn_test_enemy()
 
 
 func _on_card_dropped(card: RoomCardData, world_pos: Vector2) -> void:
@@ -62,3 +63,18 @@ func _find_nearest_door(world_pos: Vector2, max_dist: float) -> Door:
 			min_d = d
 			nearest = node
 	return nearest
+
+
+## Временный спавн одного Melee-врага справа от стартовой комнаты.
+func _spawn_test_enemy() -> void:
+	var scene: PackedScene = load("res://scenes/enemies/MeleeEnemy.tscn")
+	if scene == null:
+		push_error("Main: MeleeEnemy.tscn not found.")
+		return
+	var enemy: Enemy = scene.instantiate()
+	map_node.add_child(enemy)
+	var start_room: RoomInstance = MapManager.starting_room
+	if start_room == null:
+		return
+	var spawn_pos: Vector2 = start_room.get_world_center() + Vector2(200, 0)
+	enemy.global_position = spawn_pos

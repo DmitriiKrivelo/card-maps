@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ccsfa7bhjc7qm"]
+
+[ext_resource type="PackedScene" uid="uid://camp1c3mdlqfq" path="res://scenes/enemies/Enemy.tscn" id="1_v57ob"]
+[ext_resource type="Script" uid="uid://c4aynqmjycygf" path="res://scripts/enemies/melee_enemy.gd" id="2_vrotf"]
+
+[node name="Enemy" unique_id=1279262510 instance=ExtResource("1_v57ob")]
+script = ExtResource("2_vrotf")
+attack_damage = 10
+attack_cooldown = 1.0
+contact_range = 48.0

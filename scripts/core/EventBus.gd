@@ -47,3 +47,15 @@ signal card_deselected()
 
 ## Карта перетащена и отпущена в мире. world_pos — мировая позиция курсора при отпускании.
 signal card_dropped(card, world_pos: Vector2)
+
+## У игрока изменилось HP.
+signal player_health_changed(current: int, max_hp: int)
+
+## Игрок получил урон.
+signal player_damaged(amount: int)
+
+## Игрок атаковал (для визуала, звука).
+signal player_attacked(origin: Vector2, direction: Vector2)
+
+## Враг погиб.
+signal enemy_died(enemy)
