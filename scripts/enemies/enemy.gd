@@ -4,6 +4,9 @@ class_name Enemy
 @export var max_hp: int = 50
 @export var speed: float = 180.0
 
+## Радиус для расчёта попадания атаки игрока.
+@export var hit_radius: float = 16.0
+
 var current_hp: int = 0
 var is_dead: bool = false
 

@@ -70,7 +70,11 @@ func _do_attack() -> void:
 			continue
 		var to_enemy: Vector2 = node.global_position - global_position
 		var dist: float = to_enemy.length()
-		if dist > attack_range:
+		var enemy_radius: float = 16.0
+		if "hit_radius" in node:
+			enemy_radius = node.hit_radius
+		# Проверяем расстояние до края врага, а не до центра.
+		if dist - enemy_radius > attack_range:
 			continue
 		if dist < 0.001:
 			_damage_enemy(node)

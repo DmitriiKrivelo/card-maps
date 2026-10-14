@@ -2,7 +2,7 @@ extends Node2D
 class_name RoomInstance
 
 const DOOR_SCENE: PackedScene = preload("res://scenes/rooms/Door.tscn")
-const WALL_THICKNESS: float = 20.0
+const WALL_THICKNESS: float = 10.0
 const DOOR_GAP: float = 100.0
 
 ## Отступ от стен для спавна врагов.

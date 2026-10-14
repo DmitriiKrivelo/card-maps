@@ -4,23 +4,18 @@
 
 [node name="BossHealthUI" type="Control" unique_id=333631065]
 layout_mode = 3
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 200.0
-offset_top = 60.0
-offset_right = 568.0
-offset_bottom = 130.0
-grow_horizontal = 2
+anchors_preset = 0
+offset_left = 72.0
+offset_top = 44.0
+offset_right = 1080.0
+offset_bottom = 114.0
 mouse_filter = 2
 script = ExtResource("1_1ifgn")
 
 [node name="NameLabel" type="Label" parent="." unique_id=2003776805]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_right = -960.0
-offset_bottom = 28.0
-grow_horizontal = 2
+offset_right = 1008.0
+offset_bottom = 30.0
 theme_override_font_sizes/font_size = 20
 text = "АДСКИЙ ДРОЧИЛА"
 horizontal_alignment = 1
@@ -28,21 +23,16 @@ vertical_alignment = 1
 
 [node name="Background" type="Panel" parent="." unique_id=1799965620]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -40.0
-offset_right = -960.0
-grow_horizontal = 2
-grow_vertical = 0
+offset_top = 30.0
+offset_right = 1008.0
+offset_bottom = 70.0
 mouse_filter = 2
 
 [node name="Fill" type="ColorRect" parent="Background" unique_id=160680033]
 layout_mode = 1
 offset_left = 3.0
 offset_top = 3.0
-offset_right = 557.0
+offset_right = 1005.0
 offset_bottom = 37.0
 mouse_filter = 2
 color = Color(0.8, 0.13333334, 0.13333334, 1)

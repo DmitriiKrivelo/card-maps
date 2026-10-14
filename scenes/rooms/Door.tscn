@@ -6,6 +6,8 @@
 size = Vector2(120, 120)
 
 [node name="Door" type="Area2D" unique_id=644831142]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_inlty")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1010678177]

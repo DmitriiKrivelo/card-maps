@@ -14,6 +14,7 @@ spread_count = 5
 spread_arc_degrees = 60.0
 max_hp = 300
 speed = 120.0
+hit_radius = 48.0
 
 [node name="ColorRect" parent="." index="0" unique_id=248907196]
 offset_left = -48.0

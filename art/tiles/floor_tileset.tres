@@ -1,0 +1,73 @@
+[gd_resource type="TileSet" format=3 uid="uid://dih5srb1jvswi"]
+
+[ext_resource type="Texture2D" uid="uid://csshdotmofkme" path="res://art/tiles/floor.png" id="1_g4cbm"]
+[ext_resource type="Texture2D" uid="uid://bjo2sel4yf8ng" path="res://art/tiles/wall_top.png" id="2_i4x0t"]
+[ext_resource type="Texture2D" uid="uid://cnsolhbd6cuvc" path="res://art/tiles/soft_wall_top.png" id="3_fb7fm"]
+[ext_resource type="Texture2D" uid="uid://b7ik6uuoljcoe" path="res://art/tiles/wall_left_angle.png" id="4_iygsf"]
+[ext_resource type="Texture2D" uid="uid://b5klhwncerrrc" path="res://art/tiles/wall_right_angle.png" id="5_6va3v"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i4x0t"]
+texture = ExtResource("1_g4cbm")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fb7fm"]
+texture = ExtResource("2_i4x0t")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dh6uj"]
+texture = ExtResource("3_fb7fm")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2wso8"]
+texture = ExtResource("4_iygsf")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sc4td"]
+texture = ExtResource("5_6va3v")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+
+[resource]
+sources/2 = SubResource("TileSetAtlasSource_i4x0t")
+sources/3 = SubResource("TileSetAtlasSource_fb7fm")
+sources/5 = SubResource("TileSetAtlasSource_dh6uj")
+sources/6 = SubResource("TileSetAtlasSource_2wso8")
+sources/7 = SubResource("TileSetAtlasSource_sc4td")
