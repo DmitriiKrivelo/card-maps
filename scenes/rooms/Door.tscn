@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bs45idjdgj0b0"]
+
+[ext_resource type="Script" uid="uid://dp5smnlhah1g5" path="res://scripts/rooms/door.gd" id="1_inlty"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x178x"]
+size = Vector2(120, 120)
+
+[node name="Door" type="Area2D" unique_id=644831142]
+script = ExtResource("1_inlty")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1010678177]
+shape = SubResource("RectangleShape2D_x178x")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=493785594]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.5019608, 0.5019608, 0.5019608, 0.53333336)

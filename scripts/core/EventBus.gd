@@ -32,3 +32,18 @@ signal card_drawn(card)
 
 ## Карта выложена из руки.
 signal card_played(card)
+
+## Игрок вошёл в зону двери.
+signal door_entered(door)
+
+## Игрок вышел из зоны двери.
+signal door_exited(door)
+
+## Игрок выбрал карту в руке.
+signal card_selected(card)
+
+## Игрок снял выделение с карты.
+signal card_deselected()
+
+## Карта перетащена и отпущена в мире. world_pos — мировая позиция курсора при отпускании.
+signal card_dropped(card, world_pos: Vector2)

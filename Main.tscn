@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://bmdhgsgj8mixt" path="res://scripts/data/cards/test_n_s.tres" id="4_lgr22"]
 [ext_resource type="Resource" uid="uid://b4av1i0vremj5" path="res://scripts/data/cards/test_e_w.tres" id="5_trn2v"]
 [ext_resource type="Script" uid="uid://d2qd3lu25h8p7" path="res://scripts/ui/hand_ui.gd" id="7_lgr22"]
+[ext_resource type="Script" uid="uid://dwrmpjc5ik68m" path="res://scripts/ui/drop_overlay.gd" id="7_trn2v"]
 
 [node name="Main" type="Node2D" unique_id=545919116]
 script = ExtResource("1_glv2v")
@@ -24,15 +25,22 @@ position_smoothing_enabled = true
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=98728638]
 
-[node name="HandContainer" type="HBoxContainer" parent="HUD" unique_id=1676575215]
+[node name="DropOverlay" type="Control" parent="HUD" unique_id=907636363]
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("7_trn2v")
+
+[node name="HandContainer" type="HBoxContainer" parent="HUD" unique_id=1676575215]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.0
 offset_top = -220.0
-offset_right = 0.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0

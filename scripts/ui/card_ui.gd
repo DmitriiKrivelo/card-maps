@@ -1,27 +1,43 @@
 extends Control
 class_name CardUI
 
-## Отображает одну карту комнаты.
+const CARD_UI_SCENE: PackedScene = preload("res://scenes/ui/CardUI.tscn")
 
-@onready var name_label: Label = $Background/NameLabel
-@onready var doors_label: Label = $Background/DoorsLabel
-
-## Данные карты, которую отображает этот UI.
 var card_data: RoomCardData
 
 
-## Заполняет UI данными карты.
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var bg: Panel = $Background
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	($Background/NameLabel as Label).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	($Background/DoorsLabel as Label).mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+## Заполняет UI данными карты. Работает даже до добавления в дерево.
 func setup(card: RoomCardData) -> void:
 	card_data = card
+	var nl: Label = $Background/NameLabel
+	var dl: Label = $Background/DoorsLabel
 	if card == null:
-		name_label.text = "?"
-		doors_label.text = ""
+		nl.text = "?"
+		dl.text = ""
 		return
-	name_label.text = card.display_name if card.display_name != "" else card.id
-	doors_label.text = _doors_to_string(card.doors)
+	nl.text = card.display_name if card.display_name != "" else card.id
+	dl.text = _doors_to_string(card.doors)
 
 
-## Преобразует битовую маску дверей в строку вида "N E S W".
+func _get_drag_data(_at_position: Vector2) -> Variant:
+	if card_data == null:
+		return null
+	var preview: CardUI = CARD_UI_SCENE.instantiate()
+	preview.setup(card_data)
+	preview.modulate = Color(1, 1, 1, 0.75)
+	preview.scale = Vector2(0.85, 0.85)
+	set_drag_preview(preview)
+	return {"card": card_data}
+
+
 func _doors_to_string(doors: int) -> String:
 	var parts: Array[String] = []
 	if doors & MapManager.DIR_N: parts.append("N")
