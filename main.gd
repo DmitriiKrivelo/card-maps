@@ -16,6 +16,7 @@ const DROP_MAX_DISTANCE: float = 200.0
 func _ready() -> void:
 	MapManager.setup(map_node)
 	EventBus.card_dropped.connect(_on_card_dropped)
+	EventBus.room_cleared.connect(_on_room_cleared)
 	if starting_card == null:
 		push_error("Main: starting_card not set.")
 		return
@@ -49,6 +50,18 @@ func _on_card_dropped(card: RoomCardData, world_pos: Vector2) -> void:
 		return
 	print("Main: placed %s at %s" % [card.id, str(placed.grid_position)])
 	DeckManager.play_card(card)
+
+
+## Награда за зачистку комнаты: пополняет руку до HAND_SIZE.
+## Не срабатывает для комнат без врагов.
+func _on_room_cleared(room: RoomInstance) -> void:
+	if room.card_data.enemy_scenes.is_empty():
+		return
+	var need: int = DeckManager.HAND_SIZE - DeckManager.hand.size()
+	if need <= 0:
+		return
+	DeckManager.draw(need)
+	print("Main: room %s cleared, drew %d card(s)" % [room.name, need])
 
 
 func _find_nearest_door(world_pos: Vector2, max_dist: float) -> Door:
