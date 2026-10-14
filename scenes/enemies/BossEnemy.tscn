@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bnhkqkg75tnph"]
+
+[ext_resource type="PackedScene" uid="uid://camp1c3mdlqfq" path="res://scenes/enemies/Enemy.tscn" id="1_eushv"]
+[ext_resource type="Script" uid="uid://ddqi70sjlkflf" path="res://scripts/enemies/boss_enemy.gd" id="2_6g7ay"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4euck"]
+size = Vector2(96, 96)
+
+[node name="Enemy" unique_id=1279262510 instance=ExtResource("1_eushv")]
+script = ExtResource("2_6g7ay")
+contact_damage = 15
+projectile_damage = 12
+spread_count = 5
+spread_arc_degrees = 60.0
+max_hp = 300
+speed = 120.0
+
+[node name="ColorRect" parent="." index="0" unique_id=248907196]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+color = Color(0.54509807, 0.101960786, 0.101960786, 1)
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=749384727]
+shape = SubResource("RectangleShape2D_4euck")

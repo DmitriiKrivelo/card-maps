@@ -3,7 +3,6 @@ extends Node2D
 ## Максимальное расстояние от курсора до двери, при котором drop срабатывает.
 const DROP_MAX_DISTANCE: float = 200.0
 
-
 @onready var map_node: Node2D = $Map
 @onready var player: Player = $Player
 
@@ -11,12 +10,15 @@ const DROP_MAX_DISTANCE: float = 200.0
 @export var card_all: RoomCardData
 @export var card_ns: RoomCardData
 @export var card_ew: RoomCardData
+@export var card_boss: RoomCardData
 
 
 func _ready() -> void:
 	MapManager.setup(map_node)
 	EventBus.card_dropped.connect(_on_card_dropped)
 	EventBus.room_cleared.connect(_on_room_cleared)
+	EventBus.boss_defeated.connect(_on_boss_defeated)
+
 	if starting_card == null:
 		push_error("Main: starting_card not set.")
 		return
@@ -25,16 +27,24 @@ func _ready() -> void:
 		push_error("Main: start_run failed.")
 		return
 	player.global_position = room.get_world_center()
+
+	# Собираем стартовую колоду: 4× all, 3× ns, 3× ew, 1× boss.
 	var pool: Array[RoomCardData] = []
 	for i in 4:
-		pool.append(card_all)
+		if card_all != null:
+			pool.append(card_all)
 	for i in 3:
-		pool.append(card_ns)
+		if card_ns != null:
+			pool.append(card_ns)
 	for i in 3:
-		pool.append(card_ew)
+		if card_ew != null:
+			pool.append(card_ew)
+	if card_boss != null:
+		pool.append(card_boss)
 	DeckManager.start_run(pool)
 
 
+## Обработка drag&drop карты на дверь.
 func _on_card_dropped(card: RoomCardData, world_pos: Vector2) -> void:
 	var door: Door = _find_nearest_door(world_pos, DROP_MAX_DISTANCE)
 	if door == null:
@@ -52,18 +62,22 @@ func _on_card_dropped(card: RoomCardData, world_pos: Vector2) -> void:
 	DeckManager.play_card(card)
 
 
-## Награда за зачистку комнаты: пополняет руку до HAND_SIZE.
+## Награда за зачистку комнаты: одна карта в руку.
 ## Не срабатывает для комнат без врагов.
 func _on_room_cleared(room: RoomInstance) -> void:
 	if room.card_data.enemy_scenes.is_empty():
 		return
-	var need: int = DeckManager.HAND_SIZE - DeckManager.hand.size()
-	if need <= 0:
-		return
-	DeckManager.draw(need)
-	print("Main: room %s cleared, drew %d card(s)" % [room.name, need])
+	DeckManager.draw(1)
+	print("Main: room %s cleared, drew 1 card" % room.name)
 
 
+## Награда за босса — 3 карты.
+func _on_boss_defeated() -> void:
+	DeckManager.draw(3)
+	print("Main: boss defeated, drew 3 cards")
+
+
+## Ищет ближайшую дверь к мировой позиции в пределах max_dist.
 func _find_nearest_door(world_pos: Vector2, max_dist: float) -> Door:
 	var nearest: Door = null
 	var min_d: float = max_dist

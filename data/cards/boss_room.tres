@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RoomCardData" format=3 uid="uid://do27cvyoyxx28"]
+
+[ext_resource type="Script" uid="uid://b3e35iihwjx2m" path="res://scripts/data/RoomCardData.gd" id="1_st16p"]
+[ext_resource type="PackedScene" uid="uid://bnhkqkg75tnph" path="res://scenes/enemies/BossEnemy.tscn" id="1_wgh5w"]
+[ext_resource type="PackedScene" uid="uid://b7t13rymlimoj" path="res://scenes/rooms/TestRoom2.tscn" id="2_g2hbe"]
+
+[resource]
+script = ExtResource("1_st16p")
+id = "boss_room"
+display_name = "BOSS"
+room_scene = ExtResource("2_g2hbe")
+doors = 15
+biome = "boss"
+enemy_scenes = Array[PackedScene]([ExtResource("1_wgh5w")])
+metadata/_custom_type_script = "uid://b3e35iihwjx2m"

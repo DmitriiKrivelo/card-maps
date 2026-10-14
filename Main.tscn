@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://b08833bhm3iq0"]
 
 [ext_resource type="Script" uid="uid://dwfsbx25k2ac3" path="res://main.gd" id="1_glv2v"]
-[ext_resource type="Resource" uid="uid://ccrttlosnxwl5" path="res://scripts/data/cards/starting_room.tres" id="2_uu6xs"]
-[ext_resource type="Resource" uid="uid://kw4tl461q38f" path="res://scripts/data/cards/test_all.tres" id="3_3dxm6"]
+[ext_resource type="Resource" uid="uid://ccrttlosnxwl5" path="res://data/cards/starting_room.tres" id="2_uu6xs"]
+[ext_resource type="Resource" uid="uid://kw4tl461q38f" path="res://data/cards/test_all.tres" id="3_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://dhvssjnp1ilqo" path="res://scenes/actors/Player.tscn" id="3_r0du0"]
-[ext_resource type="Resource" uid="uid://bmdhgsgj8mixt" path="res://scripts/data/cards/test_n_s.tres" id="4_lgr22"]
-[ext_resource type="Resource" uid="uid://b4av1i0vremj5" path="res://scripts/data/cards/test_e_w.tres" id="5_trn2v"]
+[ext_resource type="Resource" uid="uid://bmdhgsgj8mixt" path="res://data/cards/test_n_s.tres" id="4_lgr22"]
+[ext_resource type="Resource" uid="uid://b4av1i0vremj5" path="res://data/cards/test_e_w.tres" id="5_trn2v"]
+[ext_resource type="Resource" uid="uid://do27cvyoyxx28" path="res://data/cards/boss_room.tres" id="6_5vvyt"]
 [ext_resource type="Script" uid="uid://d2qd3lu25h8p7" path="res://scripts/ui/hand_ui.gd" id="7_lgr22"]
 [ext_resource type="Script" uid="uid://dwrmpjc5ik68m" path="res://scripts/ui/drop_overlay.gd" id="7_trn2v"]
 [ext_resource type="PackedScene" uid="uid://bkbhxm6otlcch" path="res://scenes/ui/HealthUI.tscn" id="9_03owx"]
 [ext_resource type="PackedScene" uid="uid://cpb2wn4mx53dm" path="res://scenes/ui/DeathScreen.tscn" id="10_wkp8b"]
+[ext_resource type="PackedScene" uid="uid://dsyaxk3fc5da7" path="res://scenes/ui/BossHealthUI.tscn" id="11_20pc6"]
 
 [node name="Main" type="Node2D" unique_id=545919116]
 script = ExtResource("1_glv2v")
@@ -17,6 +19,7 @@ starting_card = ExtResource("2_uu6xs")
 card_all = ExtResource("3_3dxm6")
 card_ns = ExtResource("4_lgr22")
 card_ew = ExtResource("5_trn2v")
+card_boss = ExtResource("6_5vvyt")
 
 [node name="Map" type="Node2D" parent="." unique_id=1959326873]
 
@@ -55,3 +58,6 @@ script = ExtResource("7_lgr22")
 
 [node name="DeathScreen" parent="HUD" unique_id=821281145 instance=ExtResource("10_wkp8b")]
 layer = 10
+
+[node name="BossHealthUI" parent="HUD" unique_id=333631065 instance=ExtResource("11_20pc6")]
+visibility_layer = 17

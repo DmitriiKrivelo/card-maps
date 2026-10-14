@@ -62,3 +62,9 @@ signal enemy_died(enemy)
 
 ## Игрок вышел из комнаты (перешёл в соседнюю).
 signal room_exited(room)
+
+## Босс появился в комнате.
+signal boss_spawned(boss)
+
+## Босс побеждён.
+signal boss_defeated()
