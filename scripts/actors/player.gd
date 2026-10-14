@@ -104,11 +104,16 @@ func _check_cell_change() -> void:
 	var new_cell := MapManager.world_to_grid(global_position)
 	if new_cell == current_cell:
 		return
+	# Сначала "вышли" из старой комнаты.
+	var old_room := MapManager.get_room_at(current_cell)
+	if old_room != null:
+		EventBus.room_exited.emit(old_room)
 	current_cell = new_cell
-	var room := MapManager.get_room_at(new_cell)
-	if room != null:
-		MapManager.current_room = room
-		EventBus.room_entered.emit(room)
+	# Потом "вошли" в новую.
+	var new_room := MapManager.get_room_at(new_cell)
+	if new_room != null:
+		MapManager.current_room = new_room
+		EventBus.room_entered.emit(new_room)
 
 
 func _draw() -> void:

@@ -59,6 +59,8 @@ func start_run(starting_card: RoomCardData) -> RoomInstance:
 	clear()
 	var room: RoomInstance = _spawn_room(starting_card, START_CELL)
 	starting_room = room
+	starting_room.is_spawned = true
+	starting_room.is_cleared = true
 	current_room = room
 	return room
 
@@ -147,8 +149,9 @@ func get_room_count() -> int:
 
 ## Очищает карту забега.
 func clear() -> void:
-	for room: RoomInstance in occupied.values():
-		room.queue_free()
+	for room in occupied.values():
+		if is_instance_valid(room):
+			room.queue_free()
 	occupied.clear()
 	starting_room = null
 	current_room = null

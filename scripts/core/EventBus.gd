@@ -59,3 +59,6 @@ signal player_attacked(origin: Vector2, direction: Vector2)
 
 ## Враг погиб.
 signal enemy_died(enemy)
+
+## Игрок вышел из комнаты (перешёл в соседнюю).
+signal room_exited(room)

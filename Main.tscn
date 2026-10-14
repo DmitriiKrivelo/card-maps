@@ -8,6 +8,8 @@
 [ext_resource type="Resource" uid="uid://b4av1i0vremj5" path="res://scripts/data/cards/test_e_w.tres" id="5_trn2v"]
 [ext_resource type="Script" uid="uid://d2qd3lu25h8p7" path="res://scripts/ui/hand_ui.gd" id="7_lgr22"]
 [ext_resource type="Script" uid="uid://dwrmpjc5ik68m" path="res://scripts/ui/drop_overlay.gd" id="7_trn2v"]
+[ext_resource type="PackedScene" uid="uid://bkbhxm6otlcch" path="res://scenes/ui/HealthUI.tscn" id="9_03owx"]
+[ext_resource type="PackedScene" uid="uid://cpb2wn4mx53dm" path="res://scenes/ui/DeathScreen.tscn" id="10_wkp8b"]
 
 [node name="Main" type="Node2D" unique_id=545919116]
 script = ExtResource("1_glv2v")
@@ -48,3 +50,8 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 12
 alignment = 1
 script = ExtResource("7_lgr22")
+
+[node name="HealthUI" parent="HUD" unique_id=1380903088 instance=ExtResource("9_03owx")]
+
+[node name="DeathScreen" parent="HUD" unique_id=821281145 instance=ExtResource("10_wkp8b")]
+layer = 10

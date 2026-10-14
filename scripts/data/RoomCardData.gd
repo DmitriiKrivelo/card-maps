@@ -21,3 +21,6 @@ class_name RoomCardData
 
 ## Вес для случайного выбора из колоды
 @export_range(1, 100) var weight: int = 1
+
+## Враги, которые спавнятся в комнате при входе игрока.
+@export var enemy_scenes: Array[PackedScene] = []
