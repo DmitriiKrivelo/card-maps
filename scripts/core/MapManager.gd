@@ -3,7 +3,7 @@ extends Node
 ## Ядро карты забега. Хранит занятые клетки и создаёт комнаты из карт.
 
 ## Размер одной комнаты в пикселях.
-const ROOM_SIZE: Vector2 = Vector2(960, 540)
+const ROOM_SIZE: Vector2 = Vector2(870, 480)
 
 ## Битовая маска направлений.
 const DIR_N: int = 1

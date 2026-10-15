@@ -1,73 +1,111 @@
 [gd_resource type="TileSet" format=3 uid="uid://dih5srb1jvswi"]
 
+[ext_resource type="Texture2D" uid="uid://ciilyaqy4e5yb" path="res://art/tiles/floor_beton.png" id="1_fb7fm"]
 [ext_resource type="Texture2D" uid="uid://csshdotmofkme" path="res://art/tiles/floor.png" id="1_g4cbm"]
 [ext_resource type="Texture2D" uid="uid://bjo2sel4yf8ng" path="res://art/tiles/wall_top.png" id="2_i4x0t"]
-[ext_resource type="Texture2D" uid="uid://cnsolhbd6cuvc" path="res://art/tiles/soft_wall_top.png" id="3_fb7fm"]
-[ext_resource type="Texture2D" uid="uid://b7ik6uuoljcoe" path="res://art/tiles/wall_left_angle.png" id="4_iygsf"]
-[ext_resource type="Texture2D" uid="uid://b5klhwncerrrc" path="res://art/tiles/wall_right_angle.png" id="5_6va3v"]
+[ext_resource type="Texture2D" uid="uid://cykp7s2blvk4v" path="res://art/tiles/bbbb1.png" id="3_2wso8"]
+[ext_resource type="Texture2D" uid="uid://bnwbrbhuhliil" path="res://art/tiles/bbbb.png" id="4_sc4td"]
+[ext_resource type="Texture2D" uid="uid://c20wxh2wsnkaj" path="res://art/tiles/floor_hor_wood.png" id="4_ta0mq"]
+[ext_resource type="Texture2D" uid="uid://6m1jna7fqba0" path="res://art/tiles/AAA1.png" id="5_6va3v"]
+[ext_resource type="Texture2D" uid="uid://b4bmfau8eq87h" path="res://art/tiles/AAA.png" id="5_iygsf"]
+[ext_resource type="Texture2D" uid="uid://bhyuqdo30i04h" path="res://art/tiles/floor_double_plank_left.png" id="5_l5xyx"]
+[ext_resource type="Texture2D" uid="uid://cvs0har4rgpxm" path="res://art/tiles/floor_double_plank_nails.png" id="6_asx6n"]
+[ext_resource type="Texture2D" uid="uid://cuxn37g61rjf4" path="res://art/tiles/floor_double_plank_right.png" id="7_lfy7e"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ta0mq"]
+texture = ExtResource("1_fb7fm")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i4x0t"]
-texture = ExtResource("1_g4cbm")
+texture = ExtResource("2_i4x0t")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1qrqf"]
+texture = ExtResource("3_2wso8")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l5xyx"]
+texture = ExtResource("4_sc4td")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p4hba"]
+texture = ExtResource("5_l5xyx")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_inegh"]
+texture = ExtResource("6_asx6n")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_beslb"]
+texture = ExtResource("7_lfy7e")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fb7fm"]
-texture = ExtResource("2_i4x0t")
+texture = ExtResource("1_g4cbm")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iygsf"]
+texture = ExtResource("4_ta0mq")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dh6uj"]
-texture = ExtResource("3_fb7fm")
-0:0/0 = 0
-1:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-0:5/0 = 0
-1:5/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2wso8"]
-texture = ExtResource("4_iygsf")
-0:0/0 = 0
-1:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-0:5/0 = 0
-1:5/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sc4td"]
 texture = ExtResource("5_6va3v")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-0:5/0 = 0
-1:5/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2wso8"]
+texture = ExtResource("5_iygsf")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
 
 [resource]
-sources/2 = SubResource("TileSetAtlasSource_i4x0t")
-sources/3 = SubResource("TileSetAtlasSource_fb7fm")
-sources/5 = SubResource("TileSetAtlasSource_dh6uj")
-sources/6 = SubResource("TileSetAtlasSource_2wso8")
-sources/7 = SubResource("TileSetAtlasSource_sc4td")
+sources/1 = SubResource("TileSetAtlasSource_i4x0t")
+sources/2 = SubResource("TileSetAtlasSource_fb7fm")
+sources/0 = SubResource("TileSetAtlasSource_ta0mq")
+sources/4 = SubResource("TileSetAtlasSource_iygsf")
+sources/8 = SubResource("TileSetAtlasSource_dh6uj")
+sources/9 = SubResource("TileSetAtlasSource_2wso8")
+sources/10 = SubResource("TileSetAtlasSource_1qrqf")
+sources/11 = SubResource("TileSetAtlasSource_l5xyx")
+sources/12 = SubResource("TileSetAtlasSource_p4hba")
+sources/13 = SubResource("TileSetAtlasSource_inegh")
+sources/14 = SubResource("TileSetAtlasSource_beslb")

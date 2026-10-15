@@ -5,6 +5,7 @@ const DROP_MAX_DISTANCE: float = 200.0
 
 @onready var map_node: Node2D = $Map
 @onready var player: Player = $Player
+@onready var camera: Camera2D = $Camera2D
 
 @export var starting_card: RoomCardData
 @export var card_all: RoomCardData
@@ -18,6 +19,7 @@ func _ready() -> void:
 	EventBus.card_dropped.connect(_on_card_dropped)
 	EventBus.room_cleared.connect(_on_room_cleared)
 	EventBus.boss_defeated.connect(_on_boss_defeated)
+	EventBus.room_entered.connect(_on_room_entered)
 
 	if starting_card == null:
 		push_error("Main: starting_card not set.")
@@ -27,6 +29,8 @@ func _ready() -> void:
 		push_error("Main: start_run failed.")
 		return
 	player.global_position = room.get_world_center()
+	# Камера сразу в центр стартовой комнаты.
+	camera.global_position = room.get_world_center()
 
 	# Собираем стартовую колоду: 4× all, 3× ns, 3× ew, 1× boss.
 	var pool: Array[RoomCardData] = []
@@ -89,3 +93,14 @@ func _find_nearest_door(world_pos: Vector2, max_dist: float) -> Door:
 			min_d = d
 			nearest = node
 	return nearest
+
+
+## Камера следует за текущей комнатой, а не за игроком.
+## При переходе — короткий твин на центр новой комнаты.
+func _on_room_entered(room: RoomInstance) -> void:
+	if room == null:
+		return
+	var target: Vector2 = room.get_world_center()
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(camera, "global_position", target, 0.35)

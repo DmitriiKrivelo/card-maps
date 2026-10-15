@@ -25,9 +25,6 @@ card_boss = ExtResource("6_5vvyt")
 
 [node name="Player" parent="." unique_id=948422792 instance=ExtResource("3_r0du0")]
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=451776312]
-position_smoothing_enabled = true
-
 [node name="HUD" type="CanvasLayer" parent="." unique_id=98728638]
 
 [node name="DropOverlay" type="Control" parent="HUD" unique_id=907636363]
@@ -63,3 +60,7 @@ layer = 10
 visibility_layer = 17
 offset_top = 50.0
 offset_bottom = 120.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1295115934]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
