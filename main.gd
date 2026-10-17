@@ -12,6 +12,7 @@ const DROP_MAX_DISTANCE: float = 200.0
 @export var card_ns: RoomCardData
 @export var card_ew: RoomCardData
 @export var card_boss: RoomCardData
+@export var item_pool: Array[ItemData] = []
 
 
 func _ready() -> void:
@@ -79,6 +80,21 @@ func _on_room_cleared(room: RoomInstance) -> void:
 func _on_boss_defeated() -> void:
 	DeckManager.draw(3)
 	print("Main: boss defeated, drew 3 cards")
+	_drop_boss_item()
+
+
+func _drop_boss_item() -> void:
+	if item_pool.is_empty():
+		return
+	var room := MapManager.current_room
+	if room == null:
+		return
+	var pickup_scene: PackedScene = load("res://scenes/items/ItemPickup.tscn")
+	var item: ItemData = item_pool.pick_random()
+	var pickup: ItemPickup = pickup_scene.instantiate()
+	pickup.item_data = item
+	room.add_child(pickup)
+	pickup.global_position = room.get_world_center()
 
 
 ## Ищет ближайшую дверь к мировой позиции в пределах max_dist.

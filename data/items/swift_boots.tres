@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b60ohncrfht2s"]
+
+[ext_resource type="Script" uid="uid://b3ne4vb1gxyxv" path="res://scripts/data/ItemData.gd" id="1_hvivv"]
+
+[resource]
+script = ExtResource("1_hvivv")
+id = "swift_boots"
+display_name = "Топотули"
+bonus_speed = 50.0
+metadata/_custom_type_script = "uid://b3ne4vb1gxyxv"

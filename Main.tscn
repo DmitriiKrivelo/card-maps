@@ -7,11 +7,16 @@
 [ext_resource type="Resource" uid="uid://bmdhgsgj8mixt" path="res://data/cards/test_n_s.tres" id="4_lgr22"]
 [ext_resource type="Resource" uid="uid://b4av1i0vremj5" path="res://data/cards/test_e_w.tres" id="5_trn2v"]
 [ext_resource type="Resource" uid="uid://do27cvyoyxx28" path="res://data/cards/boss_room.tres" id="6_5vvyt"]
+[ext_resource type="Script" uid="uid://b3ne4vb1gxyxv" path="res://scripts/data/ItemData.gd" id="7_fpfj3"]
 [ext_resource type="Script" uid="uid://d2qd3lu25h8p7" path="res://scripts/ui/hand_ui.gd" id="7_lgr22"]
 [ext_resource type="Script" uid="uid://dwrmpjc5ik68m" path="res://scripts/ui/drop_overlay.gd" id="7_trn2v"]
+[ext_resource type="Resource" uid="uid://b8ouakha6y8fy" path="res://data/items/heart_container.tres" id="8_sc1dx"]
 [ext_resource type="PackedScene" uid="uid://bkbhxm6otlcch" path="res://scenes/ui/HealthUI.tscn" id="9_03owx"]
+[ext_resource type="Resource" uid="uid://by28jru4y8cu4" path="res://data/items/iron_sword.tres" id="9_kjvhd"]
+[ext_resource type="Resource" uid="uid://b60ohncrfht2s" path="res://data/items/swift_boots.tres" id="10_5tuhn"]
 [ext_resource type="PackedScene" uid="uid://cpb2wn4mx53dm" path="res://scenes/ui/DeathScreen.tscn" id="10_wkp8b"]
 [ext_resource type="PackedScene" uid="uid://dsyaxk3fc5da7" path="res://scenes/ui/BossHealthUI.tscn" id="11_20pc6"]
+[ext_resource type="PackedScene" uid="uid://x4wo7tv52smb" path="res://scenes/ui/InventoryUI.tscn" id="17_sc1dx"]
 
 [node name="Main" type="Node2D" unique_id=545919116]
 script = ExtResource("1_glv2v")
@@ -20,6 +25,7 @@ card_all = ExtResource("3_3dxm6")
 card_ns = ExtResource("4_lgr22")
 card_ew = ExtResource("5_trn2v")
 card_boss = ExtResource("6_5vvyt")
+item_pool = Array[ExtResource("7_fpfj3")]([ExtResource("8_sc1dx"), ExtResource("9_kjvhd"), ExtResource("10_5tuhn")])
 
 [node name="Map" type="Node2D" parent="." unique_id=1959326873]
 
@@ -61,6 +67,8 @@ visibility_layer = 17
 offset_top = 50.0
 offset_bottom = 120.0
 
+[node name="InventoryUI" parent="HUD" unique_id=959294633 instance=ExtResource("17_sc1dx")]
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1295115934]
-zoom = Vector2(2, 2)
+zoom = Vector2(1.8, 1.8)
 position_smoothing_enabled = true

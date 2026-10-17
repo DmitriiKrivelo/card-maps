@@ -9,6 +9,7 @@ class_name Player
 @export var attack_cooldown: float = 0.4
 
 var current_hp: int = 100
+var inventory: Array[ItemData] = []
 var current_cell: Vector2i = Vector2i.ZERO
 
 var _attack_timer: float = 0.0
@@ -135,3 +136,23 @@ func _draw() -> void:
 		queue_redraw()
 	elif _attack_timer > 0.0:
 		queue_redraw()
+
+
+## Применяет предмет и добавляет его в инвентарь.
+func apply_item(item: ItemData) -> void:
+	if item == null:
+		return
+	inventory.append(item)
+	
+	# Применяем бонусы
+	if item.bonus_max_hp != 0:
+		max_hp += item.bonus_max_hp
+		current_hp += item.bonus_max_hp
+		_emit_health()
+	if item.bonus_damage != 0:
+		attack_damage += item.bonus_damage
+	if item.bonus_speed != 0.0:
+		speed += item.bonus_speed
+		
+	EventBus.item_picked_up.emit(item)
+	print("Player picked up: %s" % item.display_name)

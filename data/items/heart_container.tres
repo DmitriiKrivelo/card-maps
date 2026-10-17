@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b8ouakha6y8fy"]
+
+[ext_resource type="Script" uid="uid://b3ne4vb1gxyxv" path="res://scripts/data/ItemData.gd" id="1_58n07"]
+
+[resource]
+script = ExtResource("1_58n07")
+id = "heart_container"
+display_name = "Сердце"
+bonus_max_hp = 30
+metadata/_custom_type_script = "uid://b3ne4vb1gxyxv"

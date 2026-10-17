@@ -68,3 +68,6 @@ signal boss_spawned(boss)
 
 ## Босс побеждён.
 signal boss_defeated()
+
+## Игрок подобрал предмет.
+signal item_picked_up(item)

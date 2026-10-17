@@ -9,6 +9,7 @@ min_distance = 250.0
 max_distance = 400.0
 shoot_cooldown = 2.0
 projectile_damage = 8
+max_hp = 30
 
 [node name="ColorRect" parent="." index="0" unique_id=248907196]
 color = Color(0.2509804, 0.3764706, 0.8156863, 1)
