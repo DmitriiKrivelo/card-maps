@@ -12,6 +12,7 @@ const DROP_MAX_DISTANCE: float = 200.0
 @export var card_ns: RoomCardData
 @export var card_ew: RoomCardData
 @export var card_boss: RoomCardData
+@export var card_treasure: RoomCardData
 @export var item_pool: Array[ItemData] = []
 
 
@@ -46,6 +47,8 @@ func _ready() -> void:
 			pool.append(card_ew)
 	if card_boss != null:
 		pool.append(card_boss)
+	if card_treasure != null:
+		pool.append(card_treasure)
 	DeckManager.start_run(pool)
 
 

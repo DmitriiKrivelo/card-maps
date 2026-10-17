@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b2s3v8rxht1r5"]
+
+[ext_resource type="PackedScene" uid="uid://r1qmr6kkqqnw" path="res://scenes/items/Chest.tscn" id="1_df04w"]
+[ext_resource type="Script" uid="uid://b3ne4vb1gxyxv" path="res://scripts/data/ItemData.gd" id="2_sf6jy"]
+[ext_resource type="Resource" uid="uid://b8ouakha6y8fy" path="res://data/items/heart_container.tres" id="3_5sk34"]
+[ext_resource type="Resource" uid="uid://by28jru4y8cu4" path="res://data/items/iron_sword.tres" id="4_5yaax"]
+[ext_resource type="Resource" uid="uid://b60ohncrfht2s" path="res://data/items/swift_boots.tres" id="5_04jrd"]
+
+[node name="TestRoom" type="Node2D" unique_id=547475094]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=331579513]
+offset_right = 860.0
+offset_bottom = 480.0
+color = Color(0.22745098, 0.20784314, 0.16470589, 1)
+
+[node name="Label" type="Label" parent="." unique_id=768574651]
+offset_left = 400.0
+offset_top = 250.0
+offset_right = 560.0
+offset_bottom = 290.0
+theme_override_font_sizes/font_size = 32
+text = "Treasure"
+
+[node name="Chest" parent="." unique_id=1991006403 instance=ExtResource("1_df04w")]
+position = Vector2(430, 240)
+item_pool = Array[ExtResource("2_sf6jy")]([ExtResource("3_5sk34"), ExtResource("4_5yaax"), ExtResource("5_04jrd")])

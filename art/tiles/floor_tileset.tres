@@ -1,19 +1,10 @@
 [gd_resource type="TileSet" format=3 uid="uid://dih5srb1jvswi"]
 
-[ext_resource type="Texture2D" uid="uid://ciilyaqy4e5yb" path="res://art/tiles/floor_beton.png" id="1_fb7fm"]
-[ext_resource type="Texture2D" uid="uid://csshdotmofkme" path="res://art/tiles/floor.png" id="1_g4cbm"]
-[ext_resource type="Texture2D" uid="uid://bjo2sel4yf8ng" path="res://art/tiles/wall_top.png" id="2_i4x0t"]
-[ext_resource type="Texture2D" uid="uid://cykp7s2blvk4v" path="res://art/tiles/bbbb1.png" id="3_2wso8"]
-[ext_resource type="Texture2D" uid="uid://bnwbrbhuhliil" path="res://art/tiles/bbbb.png" id="4_sc4td"]
-[ext_resource type="Texture2D" uid="uid://c20wxh2wsnkaj" path="res://art/tiles/floor_hor_wood.png" id="4_ta0mq"]
-[ext_resource type="Texture2D" uid="uid://6m1jna7fqba0" path="res://art/tiles/AAA1.png" id="5_6va3v"]
-[ext_resource type="Texture2D" uid="uid://b4bmfau8eq87h" path="res://art/tiles/AAA.png" id="5_iygsf"]
-[ext_resource type="Texture2D" uid="uid://bhyuqdo30i04h" path="res://art/tiles/floor_double_plank_left.png" id="5_l5xyx"]
-[ext_resource type="Texture2D" uid="uid://cvs0har4rgpxm" path="res://art/tiles/floor_double_plank_nails.png" id="6_asx6n"]
-[ext_resource type="Texture2D" uid="uid://cuxn37g61rjf4" path="res://art/tiles/floor_double_plank_right.png" id="7_lfy7e"]
+[ext_resource type="Texture2D" uid="uid://d3wkhct2h06qu" path="res://art/tiles/wall_top.png" id="2_i4x0t"]
+[ext_resource type="Texture2D" uid="uid://cj0iix70ci54u" path="res://art/tiles/floor_double_plank_left.png" id="5_l5xyx"]
+[ext_resource type="Texture2D" uid="uid://ed600bqny763" path="res://art/tiles/floor_double_plank_nails.png" id="6_asx6n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ta0mq"]
-texture = ExtResource("1_fb7fm")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
@@ -35,14 +26,12 @@ texture = ExtResource("2_i4x0t")
 1:5/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1qrqf"]
-texture = ExtResource("3_2wso8")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l5xyx"]
-texture = ExtResource("4_sc4td")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
@@ -63,35 +52,30 @@ texture = ExtResource("6_asx6n")
 1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_beslb"]
-texture = ExtResource("7_lfy7e")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fb7fm"]
-texture = ExtResource("1_g4cbm")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iygsf"]
-texture = ExtResource("4_ta0mq")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dh6uj"]
-texture = ExtResource("5_6va3v")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2wso8"]
-texture = ExtResource("5_iygsf")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
