@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b60ohncrfht2s"]
 
 [ext_resource type="Script" uid="uid://b3ne4vb1gxyxv" path="res://scripts/data/ItemData.gd" id="1_hvivv"]
+[ext_resource type="Texture2D" uid="uid://b5kmi4xfh5mdn" path="res://art/items/Flying_boots.png" id="1_neaq4"]
 
 [resource]
 script = ExtResource("1_hvivv")
 id = "swift_boots"
 display_name = "Топотули"
+icon = ExtResource("1_neaq4")
 bonus_speed = 50.0
 metadata/_custom_type_script = "uid://b3ne4vb1gxyxv"

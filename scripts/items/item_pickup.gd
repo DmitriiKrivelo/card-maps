@@ -19,6 +19,8 @@ func _setup_visual() -> void:
 	if item_data != null and item_data.icon != null:
 		var sprite := Sprite2D.new()
 		sprite.texture = item_data.icon
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.scale = Vector2(1.2, 1.2)
 		_visual.add_child(sprite)
 	else:
 		# Если иконки нет — рисуем жёлтый квадрат.
