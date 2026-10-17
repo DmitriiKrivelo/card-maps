@@ -24,3 +24,6 @@ class_name RoomCardData
 
 ## Враги, которые спавнятся в комнате при входе игрока.
 @export var enemy_scenes: Array[PackedScene] = []
+
+## Тип, из которого сгенерирована эта карта. Нужен для возврата в колоду.
+var source_type: RoomTypeData

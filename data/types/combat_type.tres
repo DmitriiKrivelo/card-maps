@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RoomTypeData" format=3 uid="uid://8rakjg08sedb"]
+
+[ext_resource type="Script" uid="uid://bqckrehav0rpw" path="res://scripts/data/RoomTypeData.gd" id="1_tevdt"]
+[ext_resource type="PackedScene" uid="uid://ccsfa7bhjc7qm" path="res://scenes/enemies/MeleeEnemy.tscn" id="1_yghtd"]
+[ext_resource type="PackedScene" uid="uid://kvvxmheyt5x6" path="res://scenes/enemies/RangedEnemy.tscn" id="2_qaf50"]
+[ext_resource type="PackedScene" uid="uid://cft3by3ye71w4" path="res://scenes/rooms/TestRoom.tscn" id="3_tobpf"]
+
+[resource]
+script = ExtResource("1_tevdt")
+id = "combat"
+display_name = "Combat"
+room_scenes = Array[PackedScene]([ExtResource("3_tobpf")])
+enemy_scenes = Array[PackedScene]([ExtResource("1_yghtd"), ExtResource("2_qaf50")])
+biome = "test"
+metadata/_custom_type_script = "uid://bqckrehav0rpw"

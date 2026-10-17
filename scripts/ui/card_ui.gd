@@ -14,7 +14,6 @@ func _ready() -> void:
 	($Background/DoorsLabel as Label).mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-## Заполняет UI данными карты. Работает даже до добавления в дерево.
 func setup(card: RoomCardData) -> void:
 	card_data = card
 	var nl: Label = $Background/NameLabel
@@ -25,6 +24,7 @@ func setup(card: RoomCardData) -> void:
 		return
 	nl.text = card.display_name if card.display_name != "" else card.id
 	dl.text = _doors_to_string(card.doors)
+	queue_redraw()
 
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
@@ -40,8 +40,32 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 
 func _doors_to_string(doors: int) -> String:
 	var parts: Array[String] = []
-	if doors & MapManager.DIR_N: parts.append("N")
-	if doors & MapManager.DIR_E: parts.append("E")
-	if doors & MapManager.DIR_S: parts.append("S")
-	if doors & MapManager.DIR_W: parts.append("W")
+	if doors & MapManager.DIR_N: parts.append("↑")
+	if doors & MapManager.DIR_E: parts.append("→")
+	if doors & MapManager.DIR_S: parts.append("↓")
+	if doors & MapManager.DIR_W: parts.append("←")
 	return " ".join(parts)
+
+
+func _draw() -> void:
+	if card_data == null:
+		return
+	var center := Vector2(size.x * 0.5, size.y * 0.65)
+	var room_size := Vector2(60, 60)
+	var rect := Rect2(center - room_size * 0.5, room_size)
+	
+	draw_rect(rect, Color(0.15, 0.15, 0.15))
+	draw_rect(rect, Color(0.5, 0.5, 0.5), false, 2.0)
+	
+	var door_w := 16.0
+	var door_color := Color.GOLD
+	var t := 4.0
+	
+	if card_data.doors & MapManager.DIR_N:
+		draw_rect(Rect2(center.x - door_w * 0.5, rect.position.y - t, door_w, t), door_color)
+	if card_data.doors & MapManager.DIR_S:
+		draw_rect(Rect2(center.x - door_w * 0.5, rect.end.y, door_w, t), door_color)
+	if card_data.doors & MapManager.DIR_W:
+		draw_rect(Rect2(rect.position.x - t, center.y - door_w * 0.5, t, door_w), door_color)
+	if card_data.doors & MapManager.DIR_E:
+		draw_rect(Rect2(rect.end.x, center.y - door_w * 0.5, t, door_w), door_color)

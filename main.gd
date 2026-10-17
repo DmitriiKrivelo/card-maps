@@ -8,11 +8,9 @@ const DROP_MAX_DISTANCE: float = 200.0
 @onready var camera: Camera2D = $Camera2D
 
 @export var starting_card: RoomCardData
-@export var card_all: RoomCardData
-@export var card_ns: RoomCardData
-@export var card_ew: RoomCardData
-@export var card_boss: RoomCardData
-@export var card_treasure: RoomCardData
+@export var type_combat: RoomTypeData
+@export var type_treasure: RoomTypeData
+@export var type_boss: RoomTypeData
 @export var item_pool: Array[ItemData] = []
 
 
@@ -34,21 +32,13 @@ func _ready() -> void:
 	# Камера сразу в центр стартовой комнаты.
 	camera.global_position = room.get_world_center()
 
-	# Собираем стартовую колоду: 4× all, 3× ns, 3× ew, 1× boss.
-	var pool: Array[RoomCardData] = []
-	for i in 4:
-		if card_all != null:
-			pool.append(card_all)
-	for i in 3:
-		if card_ns != null:
-			pool.append(card_ns)
-	for i in 3:
-		if card_ew != null:
-			pool.append(card_ew)
-	if card_boss != null:
-		pool.append(card_boss)
-	if card_treasure != null:
-		pool.append(card_treasure)
+	#Сборка колоды по типам комнат
+	var pool: Array[RoomTypeData] = []
+	for i in 5:
+		if type_combat != null: pool.append(type_combat)
+	for i in 2:
+		if type_treasure != null: pool.append(type_treasure)
+	if type_boss != null: pool.append(type_boss)
 	DeckManager.start_run(pool)
 
 

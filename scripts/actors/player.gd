@@ -18,8 +18,6 @@ var _facing: Vector2 = Vector2.RIGHT
 ## Направление текущего удара — фиксируется при нажатии Space.
 var _attack_facing: Vector2 = Vector2.RIGHT
 
-@onready var _camera: Camera2D = $Camera2D
-
 
 func _ready() -> void:
 	add_to_group("player")

@@ -1,25 +1,20 @@
 extends Node
 
-## Менеджер колоды, руки и сброса. Работает в рамках одного забега.
-
-## Размер руки.
 const HAND_SIZE: int = 3
 
-## Колода: что ещё не вытянуто.
-var deck: Array[RoomCardData] = []
+## Колода — теперь содержит типы, а не карты.
+var deck: Array[RoomTypeData] = []
 
-## Рука: что у игрока сейчас.
+## Рука — содержит сгенерированные карты с конкретными дверями.
 var hand: Array[RoomCardData] = []
 
-## Сброс: что выложено или ушло из руки.
+## Сброс — карты, которые уже выложены.
 var discard: Array[RoomCardData] = []
 
-## Исходная колода забега — для возможного сброса/перезапуска.
-var _starting_pool: Array[RoomCardData] = []
+var _starting_pool: Array[RoomTypeData] = []
 
 
-## Начинает новый забег с заданным набором карт.
-func start_run(pool: Array[RoomCardData]) -> void:
+func start_run(pool: Array[RoomTypeData]) -> void:
 	_starting_pool = pool.duplicate()
 	deck = pool.duplicate()
 	hand.clear()
@@ -28,22 +23,20 @@ func start_run(pool: Array[RoomCardData]) -> void:
 	draw(HAND_SIZE)
 
 
-## Добирает amount карт из колоды в руку.
 func draw(amount: int) -> void:
 	for i in amount:
 		if deck.is_empty():
 			_reshuffle_discard_into_deck()
 			if deck.is_empty():
-				push_warning("DeckManager: deck and discard are both empty, cannot draw.")
+				push_warning("DeckManager: deck and discard are both empty.")
 				break
-		var card: RoomCardData = deck.pop_back()
+		var type: RoomTypeData = deck.pop_back()
+		var card: RoomCardData = type.roll_card()
 		hand.append(card)
 		EventBus.card_drawn.emit(card)
 	EventBus.hand_changed.emit()
 
 
-## Убирает карту из руки и кладёт в сброс.
-## Возвращает true, если карта была в руке.
 func play_card(card: RoomCardData) -> bool:
 	var idx: int = hand.find(card)
 	if idx == -1:
@@ -56,7 +49,6 @@ func play_card(card: RoomCardData) -> bool:
 	return true
 
 
-## Сбрасывает всю руку в сброс.
 func discard_hand() -> void:
 	for card: RoomCardData in hand:
 		discard.append(card)
@@ -64,13 +56,11 @@ func discard_hand() -> void:
 	EventBus.hand_changed.emit()
 
 
-## Перемешивает колоду.
 func shuffle_deck() -> void:
 	deck.shuffle()
 	EventBus.deck_shuffled.emit()
 
 
-## Полный сброс (например, при смерти).
 func reset() -> void:
 	deck.clear()
 	hand.clear()
@@ -79,26 +69,25 @@ func reset() -> void:
 	EventBus.hand_changed.emit()
 
 
-## Количество карт в руке.
 func get_hand_size() -> int:
 	return hand.size()
 
 
-## Размер колоды.
 func get_deck_size() -> int:
 	return deck.size()
 
 
-## Размер сброса.
 func get_discard_size() -> int:
 	return discard.size()
 
 
-## Внутренний: если колода пуста — перемешать сброс обратно.
+## Возвращает типы из сброса обратно в колоду.
 func _reshuffle_discard_into_deck() -> void:
 	if discard.is_empty():
 		return
-	deck = discard.duplicate()
+	for card: RoomCardData in discard:
+		if card.source_type != null:
+			deck.append(card.source_type)
 	discard.clear()
 	shuffle_deck()
 	EventBus.deck_reshuffled.emit()
