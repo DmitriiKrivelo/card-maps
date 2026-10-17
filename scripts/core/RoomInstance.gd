@@ -26,7 +26,7 @@ func setup(card: RoomCardData, grid_pos: Vector2i) -> void:
 	card_data = card
 	grid_position = grid_pos
 	name = "Room_%d_%d" % [grid_pos.x, grid_pos.y]
-	position = Vector2(grid_pos) * MapManager.ROOM_SIZE
+	position = MapManager.grid_to_world(grid_pos)
 	_room_visual = card.room_scene.instantiate()
 	add_child(_room_visual)
 	_enemies_container = Node2D.new()

@@ -13,13 +13,16 @@ const DROP_MAX_DISTANCE: float = 200.0
 @export var type_boss: RoomTypeData
 @export var item_pool: Array[ItemData] = []
 
+var _teleport_cooldown: float = 0.0
+
 
 func _ready() -> void:
 	MapManager.setup(map_node)
 	EventBus.card_dropped.connect(_on_card_dropped)
 	EventBus.room_cleared.connect(_on_room_cleared)
 	EventBus.boss_defeated.connect(_on_boss_defeated)
-	EventBus.room_entered.connect(_on_room_entered)
+	EventBus.room_entered.connect(_on_room_entered_camera)
+	EventBus.door_entered.connect(_on_door_entered)
 
 	if starting_card == null:
 		push_error("Main: starting_card not set.")
@@ -40,6 +43,11 @@ func _ready() -> void:
 		if type_treasure != null: pool.append(type_treasure)
 	if type_boss != null: pool.append(type_boss)
 	DeckManager.start_run(pool)
+
+
+func _process(delta: float) -> void:
+	if _teleport_cooldown > 0.0:
+		_teleport_cooldown -= delta
 
 
 ## Обработка drag&drop карты на дверь.
@@ -104,12 +112,45 @@ func _find_nearest_door(world_pos: Vector2, max_dist: float) -> Door:
 	return nearest
 
 
-## Камера следует за текущей комнатой, а не за игроком.
-## При переходе — короткий твин на центр новой комнаты.
-func _on_room_entered(room: RoomInstance) -> void:
+## Камера плавно переезжает в центр новой комнаты.
+func _on_room_entered_camera(room: RoomInstance) -> void:
 	if room == null:
 		return
 	var target: Vector2 = room.get_world_center()
 	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(camera, "global_position", target, 0.35)
+	tween.tween_property(camera, "global_position", target, 0.25).set_trans(Tween.TRANS_SINE)
+
+
+## Телепортирует игрока в соседнюю комнату при входе в дверь.
+func _on_door_entered(door: Door) -> void:
+	if _teleport_cooldown > 0.0:
+		return
+	var from_room: RoomInstance = door.owner_room as RoomInstance
+	if from_room == null:
+		return
+	
+	var offset: Vector2i = MapManager.DIRECTIONS[door.direction_bit]
+	var neighbor_cell: Vector2i = from_room.grid_position + offset
+	var neighbor: RoomInstance = MapManager.get_room_at(neighbor_cell)
+	if neighbor == null:
+		return # Нет комнаты — проход заблокирован
+	
+	# Ищем противоположную дверь в соседней комнате
+	var opposite_bit = MapManager.OPPOSITE[door.direction_bit]
+	var target_door: Door = null
+	for child in neighbor.get_node("Doors").get_children():
+		if child is Door and child.direction_bit == opposite_bit:
+			target_door = child
+			break
+			
+	if target_door == null:
+		push_error("Main: couldn't find opposite door in neighbor.")
+		return
+		
+	# Выталкиваем игрока на 100 пикселей внутрь новой комнаты,
+	# чтобы он не застрял в триггере противоположной двери.
+	var inward_dir: Vector2 = Vector2(offset)
+	var target_pos: Vector2 = target_door.global_position + inward_dir * 50.0
+	
+	player.global_position = target_pos
+	_teleport_cooldown = 0.5

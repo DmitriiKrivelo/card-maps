@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dp5smnlhah1g5" path="res://scripts/rooms/door.gd" id="1_inlty"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x178x"]
-size = Vector2(120, 120)
+size = Vector2(25, 70)
 
 [node name="Door" type="Area2D" unique_id=644831142]
 collision_layer = 0

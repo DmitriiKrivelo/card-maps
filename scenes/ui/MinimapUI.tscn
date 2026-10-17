@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/minimap_ui.gd" id="1_minimap"]
+
+[node name="MinimapUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 280.0
+mouse_filter = 2
+script = ExtResource("1_minimap")

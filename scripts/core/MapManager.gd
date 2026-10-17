@@ -3,7 +3,10 @@ extends Node
 ## Ядро карты забега. Хранит занятые клетки и создаёт комнаты из карт.
 
 ## Размер одной комнаты в пикселях.
-const ROOM_SIZE: Vector2 = Vector2(870, 480)
+const ROOM_SIZE: Vector2 = Vector2(960, 540)
+
+##Зазор между комнатами в пикселях
+const ROOM_GAP: float = 100.0
 
 ## Битовая маска направлений.
 const DIR_N: int = 1
@@ -66,24 +69,33 @@ func start_run(starting_card: RoomCardData) -> RoomInstance:
 
 
 ## Проверяет, можно ли поставить карту в клетку.
+## Условия стыковки: дверь+дверь или стена+стена.
 func can_place(card: RoomCardData, cell: Vector2i) -> bool:
 	if card == null or card.room_scene == null:
 		return false
 	if occupied.has(cell):
 		return false
+		
 	var has_neighbor: bool = false
 	for bit: int in DIRECTIONS.keys():
 		var offset: Vector2i = DIRECTIONS[bit]
 		var neighbor_cell: Vector2i = cell + offset
+		
 		if not occupied.has(neighbor_cell):
 			continue
+			
 		has_neighbor = true
 		var neighbor: RoomInstance = occupied[neighbor_cell]
 		var opposite_bit: int = OPPOSITE[bit]
-		if (card.doors & bit) == 0:
+		
+		var new_has_door: bool = (card.doors & bit) != 0
+		var neighbor_has_door: bool = (neighbor.card_data.doors & opposite_bit) != 0
+		
+		# Если дверь есть только с одной стороны — стыковка невозможна.
+		# (дверь+дверь - ок, стена+стена - ок, дверь+стена - нельзя)
+		if new_has_door != neighbor_has_door:
 			return false
-		if (neighbor.card_data.doors & opposite_bit) == 0:
-			return false
+			
 	return has_neighbor
 
 
@@ -132,14 +144,16 @@ func get_placeable_cells(card: RoomCardData) -> Array[Vector2i]:
 	return result
 
 
-## Мировая позиция клетки.
+## Мировая позиция левого верхнего угла комнаты с учетом зазора.
 func grid_to_world(cell: Vector2i) -> Vector2:
-	return Vector2(cell) * ROOM_SIZE
+	var step := ROOM_SIZE + Vector2(ROOM_GAP, ROOM_GAP)
+	return Vector2(cell) * step
 
 
-## Клетка по мировой позиции.
+## Клетка по мировой позиции с учетом зазора.
 func world_to_grid(world_pos: Vector2) -> Vector2i:
-	return Vector2i(floori(world_pos.x / ROOM_SIZE.x), floori(world_pos.y / ROOM_SIZE.y))
+	var step := ROOM_SIZE + Vector2(ROOM_GAP, ROOM_GAP)
+	return Vector2i(floori(world_pos.x / step.x), floori(world_pos.y / step.y))
 
 
 ## Количество комнат на карте.
