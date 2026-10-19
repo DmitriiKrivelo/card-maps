@@ -8,5 +8,5 @@ script = ExtResource("1_58n07")
 id = "heart_container"
 display_name = "Сердце"
 icon = ExtResource("1_35knk")
-bonus_max_hp = 30
+bonus_max_hp = 2
 metadata/_custom_type_script = "uid://b3ne4vb1gxyxv"

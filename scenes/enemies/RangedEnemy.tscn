@@ -8,7 +8,7 @@ script = ExtResource("2_5f2c4")
 min_distance = 250.0
 max_distance = 400.0
 shoot_cooldown = 2.0
-projectile_damage = 8
+projectile_damage = 1
 max_hp = 30
 
 [node name="ColorRect" parent="." index="0" unique_id=248907196]

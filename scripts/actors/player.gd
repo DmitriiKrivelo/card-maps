@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 @export var speed: float = 300.0
-@export var max_hp: int = 100
+@export var max_hp: int = 10
 @export var attack_damage: int = 25
 @export var attack_range: float = 90.0
 @export var attack_arc_degrees: float = 120.0

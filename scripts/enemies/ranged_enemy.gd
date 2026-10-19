@@ -6,7 +6,7 @@ const PROJECTILE_SCENE: PackedScene = preload("res://scenes/projectiles/Projecti
 @export var min_distance: float = 250.0
 @export var max_distance: float = 400.0
 @export var shoot_cooldown: float = 2.0
-@export var projectile_damage: int = 8
+@export var projectile_damage: int = 1
 
 var _shoot_timer: float = 0.0
 

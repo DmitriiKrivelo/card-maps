@@ -15,10 +15,10 @@ const DASH_SPEED: float = 700.0
 const DASH_RANGE: float = 250.0
 
 ## Урон касания.
-@export var contact_damage: int = 15
+@export var contact_damage: int = 3
 
 ## Скорость снаряда босса.
-@export var projectile_damage: int = 12
+@export var projectile_damage: int = 1
 
 ## Количество снарядов в веере.
 @export var spread_count: int = 5

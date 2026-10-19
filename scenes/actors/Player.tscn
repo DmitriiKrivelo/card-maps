@@ -9,6 +9,7 @@ size = Vector2(32, 32)
 [node name="Player" type="CharacterBody2D" unique_id=948422792]
 collision_layer = 2
 script = ExtResource("1_xjuxa")
+max_hp = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1481829936]
 shape = SubResource("RectangleShape2D_x178x")

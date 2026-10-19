@@ -1,7 +1,7 @@
 extends Enemy
 class_name MeleeEnemy
 
-@export var attack_damage: int = 10
+@export var attack_damage: int = 2
 @export var attack_cooldown: float = 1.0
 @export var contact_range: float = 48.0
 
