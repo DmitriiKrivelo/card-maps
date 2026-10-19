@@ -3,6 +3,9 @@ class_name ItemPickup
 
 @export var item_data: ItemData
 
+@export var pickup_delay: float = 0.0
+var _can_pickup: bool = true
+
 var _collected: bool = false
 var _visual: Node2D
 
@@ -10,6 +13,19 @@ var _visual: Node2D
 func _ready() -> void:
 	_setup_visual()
 	body_entered.connect(_on_body_entered)
+	
+	# Если задана задержка, блокируем подбор
+	if pickup_delay > 0.0:
+		_can_pickup = false
+		await get_tree().create_timer(pickup_delay).timeout
+		if not is_instance_valid(self):
+			return
+		_can_pickup = true
+		# Проверяем, не стоит ли игрок в зоне подбора прямо сейчас
+		for body in get_overlapping_bodies():
+			if body is Player:
+				_on_body_entered(body)
+				break
 
 
 func _setup_visual() -> void:
@@ -38,9 +54,12 @@ func _setup_visual() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if _collected:
+	if _collected or not _can_pickup:
 		return
 	if body is Player:
 		_collected = true
+		# Мгновенно отключаем физику, чтобы избежать двойного клика
+		set_deferred("monitoring", false)
+		set_deferred("monitorable", false)
 		body.apply_item(item_data)
 		queue_free()

@@ -53,5 +53,6 @@ func _open() -> void:
 	var item: ItemData = item_pool.pick_random()
 	var pickup: ItemPickup = pickup_scene.instantiate()
 	pickup.item_data = item
+	pickup.pickup_delay = 1
 	get_parent().add_child(pickup)
 	pickup.global_position = global_position

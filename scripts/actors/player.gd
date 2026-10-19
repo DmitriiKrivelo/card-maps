@@ -141,26 +141,14 @@ func apply_item(item: ItemData) -> void:
 	if item == null:
 		return
 		
-	# Если это лечебный предмет (сердечко)
+	# Лечебные предметы
 	if item.heal_amount > 0:
 		heal(item.heal_amount)
-		return # Не добавляем в постоянный инвентарь
+		return
 		
-	# Обычные предметы (бонусы)
+	# Добавляем предмет в инвентарь (даже если такой уже есть)
 	inventory.append(item)
-	if item.bonus_max_hp != 0:
-		max_hp += item.bonus_max_hp
-		current_hp += item.bonus_max_hp
-		_emit_health()
-	if item.bonus_damage != 0:
-		attack_damage += item.bonus_damage
-	if item.bonus_speed != 0.0:
-		speed += item.bonus_speed
-		
-	EventBus.item_picked_up.emit(item)
-	print("Player picked up: %s" % item.display_name)
 	
-	# Применяем бонусы
 	if item.bonus_max_hp != 0:
 		max_hp += item.bonus_max_hp
 		current_hp += item.bonus_max_hp
