@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name DeathScreen
 
-@onready var button: Button = $ColorRect/Button
+@onready var button: Button = $ColorRect/CenterContainer/MenuContainer/Button
 
 
 func _ready() -> void:

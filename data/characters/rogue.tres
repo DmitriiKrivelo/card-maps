@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://c5fc1cqw6medl"]
+
+[ext_resource type="Script" uid="uid://didwawuyhmae8" path="res://scripts/data/CharacterData.gd" id="1_char"]
+[ext_resource type="Texture2D" uid="uid://3sjaqd7eb1" path="res://art/characters/hero.png" id="1_icon"]
+
+[resource]
+script = ExtResource("1_char")
+id = "rogue"
+display_name = "Разбойник"
+icon = ExtResource("1_icon")
+start_damage = 20
+start_speed = 360.0

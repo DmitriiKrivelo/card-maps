@@ -13,22 +13,29 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.8)
 
-[node name="Label" type="Label" parent="ColorRect" unique_id=1430386514]
-layout_mode = 0
-offset_left = 455.0
-offset_top = 269.0
-offset_right = 781.0
-offset_bottom = 336.0
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=100001001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MenuContainer" type="VBoxContainer" parent="ColorRect/CenterContainer" unique_id=100001002]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="ColorRect/CenterContainer/MenuContainer" unique_id=1430386514]
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.8666667, 0.8666667, 0.8666667, 1)
 theme_override_font_sizes/font_size = 48
 text = "ВЫ ПОГИБЛИ"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="ColorRect" unique_id=1415874597]
-layout_mode = 0
-offset_left = 553.0
-offset_top = 337.0
-offset_right = 681.0
-offset_bottom = 368.0
+[node name="Button" type="Button" parent="ColorRect/CenterContainer/MenuContainer" unique_id=1415874597]
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Начать заново"

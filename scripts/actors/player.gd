@@ -21,6 +21,13 @@ var _attack_facing: Vector2 = Vector2.RIGHT
 
 func _ready() -> void:
 	add_to_group("player")
+	
+	# Применяем статы выбранного персонажа
+	if GameState.selected_character != null:
+		max_hp = GameState.selected_character.start_hp
+		attack_damage = GameState.selected_character.start_damage
+		speed = GameState.selected_character.start_speed
+		
 	current_hp = max_hp
 	current_cell = MapManager.world_to_grid(global_position)
 	# Дать HP примениться до первого отображения в UI.
