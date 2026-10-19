@@ -12,6 +12,8 @@ const DROP_MAX_DISTANCE: float = 200.0
 @export var type_treasure: RoomTypeData
 @export var type_boss: RoomTypeData
 @export var item_pool: Array[ItemData] = []
+@export var small_heart_item: ItemData # Лечение на 2
+@export var big_heart_item: ItemData   # Лечение на 4
 
 var _teleport_cooldown: float = 0.0
 
@@ -75,6 +77,8 @@ func _on_room_cleared(room: RoomInstance) -> void:
 		return
 	DeckManager.draw(1)
 	print("Main: room %s cleared, drew 1 card" % room.name)
+	# Спавним малое сердечко (2 HP)
+	_spawn_heal_pickup(small_heart_item, room.get_world_center())
 
 
 ## Награда за босса — 3 карты.
@@ -82,6 +86,21 @@ func _on_boss_defeated() -> void:
 	DeckManager.draw(3)
 	print("Main: boss defeated, drew 3 cards")
 	_drop_boss_item()
+	# Спавним большое сердечко (4 HP)
+	var current_room := MapManager.current_room
+	if current_room != null:
+		_spawn_heal_pickup(big_heart_item, current_room.get_world_center() + Vector2(50, 0))
+
+
+func _spawn_heal_pickup(item: ItemData, pos: Vector2) -> void:
+	if item == null:
+		return
+	var pickup_scene: PackedScene = load("res://scenes/items/ItemPickup.tscn")
+	if pickup_scene != null:
+		var pickup: ItemPickup = pickup_scene.instantiate()
+		pickup.item_data = item
+		map_node.add_child(pickup)
+		pickup.global_position = pos
 
 
 func _drop_boss_item() -> void:

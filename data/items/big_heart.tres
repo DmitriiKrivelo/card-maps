@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ciwn74bmlniw7"]
+
+[ext_resource type="Script" uid="uid://b3ne4vb1gxyxv" path="res://scripts/data/ItemData.gd" id="1_cg60q"]
+[ext_resource type="Texture2D" uid="uid://bh1dgl04ui8he" path="res://art/items/heart_heal.png" id="1_ikmbx"]
+
+[resource]
+script = ExtResource("1_cg60q")
+id = "big_heart"
+display_name = "Big heart"
+icon = ExtResource("1_ikmbx")
+heal_amount = 4
+metadata/_custom_type_script = "uid://b3ne4vb1gxyxv"

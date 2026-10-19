@@ -12,9 +12,11 @@
 [ext_resource type="Resource" uid="uid://b8ouakha6y8fy" path="res://data/items/heart_container.tres" id="8_sc1dx"]
 [ext_resource type="PackedScene" uid="uid://bkbhxm6otlcch" path="res://scenes/ui/HealthUI.tscn" id="9_03owx"]
 [ext_resource type="Resource" uid="uid://by28jru4y8cu4" path="res://data/items/iron_sword.tres" id="9_kjvhd"]
+[ext_resource type="Resource" uid="uid://ba1xm73b0brhu" path="res://data/items/small_heart.tres" id="10_2gh4u"]
 [ext_resource type="Resource" uid="uid://b60ohncrfht2s" path="res://data/items/swift_boots.tres" id="10_5tuhn"]
 [ext_resource type="PackedScene" uid="uid://cpb2wn4mx53dm" path="res://scenes/ui/DeathScreen.tscn" id="10_wkp8b"]
 [ext_resource type="PackedScene" uid="uid://dsyaxk3fc5da7" path="res://scenes/ui/BossHealthUI.tscn" id="11_20pc6"]
+[ext_resource type="Resource" uid="uid://ciwn74bmlniw7" path="res://data/items/big_heart.tres" id="11_devvj"]
 [ext_resource type="Texture2D" uid="uid://rjxndcqilmo3" path="res://art/ui/heart_sheet.png" id="14_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://x4wo7tv52smb" path="res://scenes/ui/InventoryUI.tscn" id="17_sc1dx"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MinimapUI.tscn" id="18_minimap"]
@@ -26,6 +28,8 @@ type_combat = ExtResource("3_fpfj3")
 type_treasure = ExtResource("4_sc1dx")
 type_boss = ExtResource("5_kjvhd")
 item_pool = Array[ExtResource("7_fpfj3")]([ExtResource("8_sc1dx"), ExtResource("9_kjvhd"), ExtResource("10_5tuhn")])
+small_heart_item = ExtResource("10_2gh4u")
+big_heart_item = ExtResource("11_devvj")
 
 [node name="Map" type="Node2D" parent="." unique_id=1959326873]
 
