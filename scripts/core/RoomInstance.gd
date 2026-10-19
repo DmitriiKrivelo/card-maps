@@ -112,6 +112,8 @@ func _spawn_enemies() -> void:
 	if is_spawned:
 		return
 	is_spawned = true
+	_update_door_blockers()
+	
 	if card_data.enemy_scenes.is_empty():
 		mark_cleared()
 		return

@@ -147,6 +147,10 @@ func _on_door_entered(door: Door) -> void:
 	var from_room: RoomInstance = door.owner_room as RoomInstance
 	if from_room == null:
 		return
+		
+	# Если комната активирована (бой начался) и ещё не зачищена — двери заперты.
+	if from_room.is_spawned and not from_room.is_cleared:
+		return
 	
 	var offset: Vector2i = MapManager.DIRECTIONS[door.direction_bit]
 	var neighbor_cell: Vector2i = from_room.grid_position + offset

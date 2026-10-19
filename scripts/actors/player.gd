@@ -18,9 +18,14 @@ var _facing: Vector2 = Vector2.RIGHT
 ## Направление текущего удара — фиксируется при нажатии Space.
 var _attack_facing: Vector2 = Vector2.RIGHT
 
+## Брошенные ножи разбойника (до 5 на полу одновременно).
+var active_knives: Array[Knife] = []
+var _knife_cooldown_timer: float = 0.0
+
 
 func _ready() -> void:
 	add_to_group("player")
+	EventBus.room_exited.connect(_on_room_exited)
 	
 	# Применяем статы выбранного персонажа
 	if GameState.selected_character != null:
@@ -37,6 +42,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _attack_timer > 0.0:
 		_attack_timer -= delta
+	if _knife_cooldown_timer > 0.0:
+		_knife_cooldown_timer -= delta
 
 	var input_dir := Vector2(
 		Input.get_axis("ui_left", "ui_right"),
@@ -59,13 +66,59 @@ func _physics_process(delta: float) -> void:
 		_try_attack()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("recall"):
+		_recall_knives()
+
+
 func _try_attack() -> void:
 	if _attack_timer > 0.0:
 		return
 	_attack_timer = attack_cooldown
 	_attack_facing = _facing
-	_do_attack()
+	
+	var char_data = GameState.selected_character
+	if char_data != null and char_data.attack_type == "knife":
+		_throw_knife(char_data)
+	else:
+		_do_attack() # Старая логика ближнего боя
+		
 	EventBus.player_attacked.emit(global_position, _attack_facing)
+
+
+func _throw_knife(char_data: CharacterData) -> void:
+	if _knife_cooldown_timer > 0.0:
+		return
+	_knife_cooldown_timer = 0.3
+	
+	var knife_scene: PackedScene = load("res://scenes/projectiles/Knife.tscn")
+	var knife: Knife = knife_scene.instantiate()
+	get_parent().add_child(knife)
+	knife.global_position = global_position
+	knife.setup(_facing, char_data.knife_throw_damage, char_data.knife_recall_damage, char_data.knife_range)
+	
+	# Добавляем в список и проверяем лимит (макс 5)
+	active_knives.append(knife)
+	knife.tree_exiting.connect(func(): active_knives.erase(knife))
+	
+	if active_knives.size() > 5:
+		var oldest = active_knives[0]
+		active_knives.remove_at(0)
+		oldest.queue_free()
+
+
+func _recall_knives() -> void:
+	for knife in active_knives:
+		if is_instance_valid(knife):
+			knife.recall()
+
+
+func _on_room_exited(_room) -> void:
+	# Удаляем все ножи со старой комнаты, чтобы они не притягивались
+	for knife in active_knives:
+		if is_instance_valid(knife):
+			knife.queue_free()
+	active_knives.clear()
 
 
 ## Наносит урон всем врагам в секторе перед игроком.
@@ -127,7 +180,10 @@ func _check_cell_change() -> void:
 
 
 func _draw() -> void:
-	#Простой визуал атаки - дуга в направлении курсора
+	# Рисуем дугу только если у выбранного персонажа тип атаки "melee"
+	if GameState.selected_character == null or GameState.selected_character.attack_type != "melee":
+		return
+		
 	if _attack_timer > attack_cooldown - 0.12:
 		var half_arc: float = deg_to_rad(attack_arc_degrees * 0.5)
 		var base_angle: float = _attack_facing.angle()
