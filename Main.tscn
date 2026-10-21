@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://x4wo7tv52smb" path="res://scenes/ui/InventoryUI.tscn" id="17_sc1dx"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MinimapUI.tscn" id="18_minimap"]
 [ext_resource type="PackedScene" uid="uid://bch57g60vuiuv" path="res://scenes/ui/PauseMenu.tscn" id="21_devvj"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InkUI.tscn" id="22_inkui"]
 
 [node name="Main" type="Node2D" unique_id=545919116]
 script = ExtResource("1_glv2v")
@@ -67,6 +68,8 @@ offset_top = 14.0
 offset_right = 318.0
 offset_bottom = 54.0
 heart_sheet = ExtResource("14_kjvhd")
+
+[node name="InkUI" parent="HUD" instance=ExtResource("22_inkui")]
 
 [node name="DeathScreen" parent="HUD" unique_id=821281145 instance=ExtResource("10_wkp8b")]
 layer = 10

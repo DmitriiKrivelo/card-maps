@@ -22,6 +22,15 @@ var _attack_facing: Vector2 = Vector2.RIGHT
 var active_knives: Array[Knife] = []
 var _knife_cooldown_timer: float = 0.0
 
+## Чернила художника: тратятся на рисование, регенерируются со временем.
+var current_ink: float = 100.0
+
+## Таймер отправки сигнала об изменении чернил (10 раз в секунду).
+var _ink_emit_timer: float = 0.0
+
+## Контроллер рисования для персонажа «Художник».
+@onready var drawing_controller = preload("res://scripts/actors/drawing_controller.gd").new()
+
 
 func _ready() -> void:
 	add_to_group("player")
@@ -37,6 +46,11 @@ func _ready() -> void:
 	current_cell = MapManager.world_to_grid(global_position)
 	# Дать HP примениться до первого отображения в UI.
 	call_deferred("_emit_health")
+	
+	# Художник: подключаем контроллер рисования и выдаём запас чернил.
+	if GameState.selected_character != null and GameState.selected_character.attack_type == "painter":
+		add_child(drawing_controller)
+		current_ink = GameState.selected_character.max_ink
 
 
 func _physics_process(delta: float) -> void:
@@ -64,6 +78,15 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("attack"):
 		_try_attack()
+	
+	# Художник: пассивная регенерация чернил.
+	if GameState.selected_character != null and GameState.selected_character.attack_type == "painter":
+		current_ink = min(GameState.selected_character.max_ink, current_ink + 15.0 * delta)
+		
+		_ink_emit_timer -= delta
+		if _ink_emit_timer <= 0.0:
+			_ink_emit_timer = 0.1
+			EventBus.ink_changed.emit(current_ink, GameState.selected_character.max_ink)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -78,11 +101,14 @@ func _try_attack() -> void:
 	_attack_facing = _facing
 	
 	var char_data = GameState.selected_character
-	if char_data != null and char_data.attack_type == "knife":
-		_throw_knife(char_data)
-	else:
-		_do_attack() # Старая логика ближнего боя
-		
+	if char_data != null:
+		if char_data.attack_type == "painter":
+			return # Художник управляется через DrawingController
+		elif char_data.attack_type == "knife":
+			_throw_knife(char_data)
+			return
+	_do_attack() # Старая логика ближнего боя
+	
 	EventBus.player_attacked.emit(global_position, _attack_facing)
 
 

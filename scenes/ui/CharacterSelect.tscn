@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://data/characters/warrior.tres" id="3_warrior"]
 [ext_resource type="Resource" path="res://data/characters/rogue.tres" id="4_rogue"]
 [ext_resource type="Resource" path="res://data/characters/mage.tres" id="5_mage"]
+[ext_resource type="Resource" path="res://data/characters/painter.tres" id="6_painter"]
 
 [node name="CharacterSelect" type="Control"]
 layout_mode = 3
@@ -14,7 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_chargoose")
-characters = Array[ExtResource("2_charscript")]([ExtResource("3_warrior"), ExtResource("4_rogue"), ExtResource("5_mage")])
+characters = Array[ExtResource("2_charscript")]([ExtResource("3_warrior"), ExtResource("4_rogue"), ExtResource("5_mage"), ExtResource("6_painter")])
 
 [node name="TitleLabel" type="Label" parent="."]
 layout_mode = 1

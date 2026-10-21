@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" uid="uid://didwawuyhmae8" path="res://scripts/data/CharacterData.gd" id="1_char"]
+[ext_resource type="Texture2D" uid="uid://3sjaqd7eb1" path="res://art/characters/hero.png" id="1_icon"]
+
+[resource]
+script = ExtResource("1_char")
+id = "painter"
+display_name = "Художник"
+icon = ExtResource("1_icon")
+start_hp = 4
+start_speed = 320.0
+attack_type = "painter"
+max_ink = 100.0
+line_damage = 30

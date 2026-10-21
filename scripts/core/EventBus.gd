@@ -51,6 +51,9 @@ signal card_dropped(card, world_pos: Vector2)
 ## У игрока изменилось HP.
 signal player_health_changed(current: int, max_hp: int)
 
+## У Художника изменилось количество чернил.
+signal ink_changed(current: float, max_ink: float)
+
 ## Игрок получил урон.
 signal player_damaged(amount: int)
 
